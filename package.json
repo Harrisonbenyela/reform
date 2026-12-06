@@ -1,0 +1,24 @@
+{
+  "name": "refopps",
+  "version": "1.0.0",
+  "private": true,
+  "description": "REFOPPS - Reform Opportunities. Your gateway into opportunities around and beyond.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "db:setup": "node --env-file=.env.local scripts/setup-db.mjs",
+    "db:sample": "node --env-file=.env.local scripts/setup-db.mjs --sample"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0",
+    "bcryptjs": "^2.4.3",
+    "jose": "^5.9.6",
+    "next": "14.2.35",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "pg": "^8.13.1"
+  }
+}
