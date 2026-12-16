@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Opportunities' };
 
 export default async function Opportunities({ searchParams }) {
-  const sp = searchParams || {};
+  const sp = (await searchParams) || {};
   const type = typeof sp.type === 'string' ? sp.type : '';
   const q = typeof sp.q === 'string' ? sp.q.trim() : '';
   const location = typeof sp.location === 'string' ? sp.location.trim() : '';

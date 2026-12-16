@@ -36,7 +36,7 @@ export async function POST(req) {
       await query(`INSERT INTO partners (user_id,org_name,website,description) VALUES ($1,$2,$3,$4)`,
         [user.id, orgName, website || null, orgDescription || null]);
     }
-    setSessionCookie(await createSessionToken(user));
+    await setSessionCookie(await createSessionToken(user));
     return NextResponse.json({ ok: true, role: user.role });
   } catch (e) {
     if (e?.code === '23505') return NextResponse.json({ error: 'An account with this email already exists.' }, { status: 409 });

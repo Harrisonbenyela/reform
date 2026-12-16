@@ -12,7 +12,7 @@ export async function POST(req) {
     const [user] = await query(`SELECT id,name,email,role,password_hash FROM users WHERE email=$1`, [email]);
     const ok = user && (await bcrypt.compare(password, user.password_hash));
     if (!ok) return NextResponse.json({ error: 'Incorrect email or password.' }, { status: 401 });
-    setSessionCookie(await createSessionToken(user));
+    await setSessionCookie(await createSessionToken(user));
     return NextResponse.json({ ok: true, role: user.role });
   } catch (e) {
     console.error(e);

@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }) {
   try {
-    const o = await getOpportunity(Number(params.id));
+    const o = await getOpportunity(Number((await params).id));
     return { title: o?.title || 'Opportunity' };
   } catch { return { title: 'Opportunity' }; }
 }
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }) {
 const Lines = ({ text }) => text.split(/\n{2,}/).map((p, i) => <p key={i} style={{ whiteSpace: 'pre-line' }}>{p}</p>);
 
 export default async function OpportunityPage({ params }) {
-  const id = Number(params.id);
+  const id = Number((await params).id);
   const [o, session] = await Promise.all([getOpportunity(id), getSession()]);
   if (!o) notFound();
 

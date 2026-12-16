@@ -8,8 +8,9 @@ export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Edit opportunity' };
 
 export default async function EditOpportunity({ params }) {
-  const id = Number(params.id);
-  const session = await requireRole(['admin', 'partner'], `/manage/${params.id}`);
+  const { id: rawId } = await params;
+  const id = Number(rawId);
+  const session = await requireRole(['admin', 'partner'], `/manage/${rawId}`);
   const o = await getOpportunity(id);
   if (!o) notFound();
   if (session.role === 'partner' && o.partner_id !== session.id) redirect('/manage');

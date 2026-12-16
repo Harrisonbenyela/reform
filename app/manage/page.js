@@ -21,7 +21,8 @@ export default async function Manage({ searchParams }) {
     isAdmin ? null : getPartner(session.id),
     isAdmin ? adminStats() : null,
   ]);
-  const notice = NOTICES[searchParams?.notice];
+  const sp = await searchParams;
+  const notice = NOTICES[sp?.notice];
 
   return (
     <div className="container section">

@@ -16,7 +16,7 @@ async function loadAndAuthorize(id) {
 
 // Edit an opportunity, or change only its status ({ status: 'closed' } etc.)
 export async function PATCH(req, { params }) {
-  const id = Number(params.id);
+  const id = Number((await params).id);
   const { res, session, opp } = await loadAndAuthorize(id);
   if (res) return res;
   const b = await req.json().catch(() => ({}));
@@ -60,7 +60,7 @@ export async function PATCH(req, { params }) {
 }
 
 export async function DELETE(_req, { params }) {
-  const id = Number(params.id);
+  const id = Number((await params).id);
   const { res } = await loadAndAuthorize(id);
   if (res) return res;
   await query(`DELETE FROM opportunities WHERE id=$1`, [id]);

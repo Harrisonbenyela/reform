@@ -7,7 +7,7 @@ import { APP_STATUSES } from '@/lib/constants';
 export async function PATCH(req, { params }) {
   const session = await getSession();
   if (!session || !['admin', 'partner'].includes(session.role)) return NextResponse.json({ error: 'Not allowed.' }, { status: 403 });
-  const id = Number(params.id);
+  const id = Number((await params).id);
   const b = await req.json().catch(() => ({}));
   if (!APP_STATUSES.includes(b.status)) return NextResponse.json({ error: 'Invalid status.' }, { status: 400 });
 

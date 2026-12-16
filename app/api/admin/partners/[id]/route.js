@@ -8,6 +8,6 @@ export async function PATCH(req, { params }) {
   if (!session || session.role !== 'admin') return NextResponse.json({ error: 'Not allowed.' }, { status: 403 });
   const b = await req.json().catch(() => ({}));
   const verified = !!b.verified;
-  await query(`UPDATE partners SET verified=$1 WHERE user_id=$2`, [verified, Number(params.id)]);
+  await query(`UPDATE partners SET verified=$1 WHERE user_id=$2`, [verified, Number((await params).id)]);
   return NextResponse.json({ ok: true, verified });
 }
